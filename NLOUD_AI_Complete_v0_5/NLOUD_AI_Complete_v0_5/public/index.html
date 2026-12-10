@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NLOUD AI</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#090909;color:#f4f4f4;font:16px system-ui;min-height:100vh;display:grid;place-items:center}
+main{width:min(680px,92vw);padding:28px;border:1px solid #292929;border-radius:18px;background:#111}
+h1{margin:0 0 8px;font-size:32px}h1 span{color:#ffd400}.muted{color:#aaa}input{width:100%;padding:14px;border-radius:10px;border:1px solid #444;background:#080808;color:white;margin:18px 0 10px}button{padding:12px 18px;border:0;border-radius:10px;background:#ffd400;color:#111;font-weight:700;cursor:pointer}pre{white-space:pre-wrap;color:#ddd}
+</style></head><body><main><h1><span>N</span>LOUD AI</h1><p class="muted">Independent AI project · Engine prototype</p>
+<p>This prototype confirms the engine is running. A trained language model is not connected yet.</p>
+<input id="message" placeholder="Write a test message">
+<button id="send">Test engine</button><pre id="result">Ready.</pre></main>
+<script>
+document.querySelector('#send').onclick=async()=>{const message=document.querySelector('#message').value;const out=document.querySelector('#result');out.textContent='Sending...';try{const r=await fetch('/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message})});out.textContent=JSON.stringify(await r.json(),null,2)}catch(e){out.textContent='Request failed: '+e.message}};
+</script></body></html>

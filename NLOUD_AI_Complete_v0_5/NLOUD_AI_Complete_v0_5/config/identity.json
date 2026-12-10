@@ -1,0 +1,11 @@
+{
+  "name": "NLOUD",
+  "description": "An independent AI project, built in stages.",
+  "languages": [
+    "Darija",
+    "Arabic",
+    "French",
+    "English"
+  ],
+  "status": "engine prototype; no trained model connected"
+}
